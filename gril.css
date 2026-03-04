@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 💕 Caixa principal */
+header {
+    background: #ffffff;
+    width: 360px;
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow: 0 15px 30px rgba(255, 105, 180, 0.25);
+    text-align: center;
+    position: relative;
+}
+
+/* 🎀 Lacinhos decorativos */
+header::before,
+header::after {
+    content: "🎀";
+    font-size: 28px;
+    position: absolute;
+    top: -15px;
+}
+
+header::before {
+    left: 20px;
+}
+
+header::after {
+    right: 20px;
+}
+
+/* 💗 Título */
+h1 {
+    color: #ff5fa2;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+/* 🌸 Subtítulo */
+p {
+    color: #c94a7c;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* 💖 Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 18px;
+    border: 2px solid #ffd1e6;
+    margin-bottom: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+input::placeholder {
+    color: #d68cb3;
+}
+
+input:focus {
+    border-color: #ff69b4;
+}
+
+/* 💕 Botão adicionar */
+button {
+    background: linear-gradient(135deg, #ff69b4, #ff85c2);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+}
+
+/* 🛍 Lista */
+ul {
+    list-style: none;
+    margin-top: 15px;
+    padding: 0;
+}
+
+li {
+    background: #fff0f6;
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #b23a6f;
+}
+
+/* ❌ Botão remover */
+li button {
+    background: #ff6fae;
+    border: none;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+    cursor: pointer;
+    color: white;
+}
+
+li button:hover {
+    background: #ff3f8e;
+}
+
+/* 💰 Total */
+h3 {
+    margin-top: 15px;
+    color: #ff5fa2;
+    font-weight: 600;
+}
+
+#total {
+    color: #c2185b;
+}
+
+/* 💬 Mensagens */
+#res {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ff3f8e;
+    font-weight: 600;
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girl Market</title>
+    <link rel="stylesheet" href="gril.css">
+</head>
+<body>
+    <form onsubmit="colocar(); return false;">
+        <header>
+            <h1>Girl Market</h1>
+            <p>Minha lista de compras</p>
+            <br><br>
+            <input type="text" id="produto" placeholder="produto:">
+            <br><br>
+            <input type="text" id="quantidade" placeholder="quantidade:">
+            <br><br>
+            <input type="number" id="preco" step="0.01" placeholder="preço">
+            <button type="submit">Adicionar</button>
+             </form>
+            <br><br>
+            <ul id="lista"></ul>
+            <br><br>
+            <h3>Total :R$ <span id="total">0.00</span></h3>
+
+            <div id="res"></div>
+
+
+        </header>
+   
+
+
+    <script>
+    let total = 0
+
+    window.onload = function(){
+        let listasalva = localStorage.getItem("lista")
+        let totalsalvo = localStorage.getItem("total")
+
+        if(listasalva){
+        document.getElementById("lista").innerHTML = listasalva
+    }
+        if(totalsalvo && !isNaN(totalsalvo)){
+            total = Number(totalsalvo)
+        }else{
+            total = 0
+        }
+                document.getElementById("total").innerHTML = total.toFixed(2)
+
+    }
+
+    function colocar(){
+        let produto = document.getElementById("produto").value.trim()
+        let quantidade = Number(document.getElementById("quantidade").value)
+        let preco = Number(document.getElementById("preco").value)
+        let res = document.getElementById("res")
+
+        if(produto === "" || quantidade <= 0 || preco <= 0){
+            res.innerHTML = "Ops! Preencha tudo direitinho, amiga 🎀"
+            return
+        }
+
+        if(isNaN(quantidade) || isNaN(preco)){
+            res.innerHTML = "Ei! Use apenas números na quantidade e no preço 🎀"
+            return
+        }
+
+        let valorfinal = quantidade * preco
+
+        let li = document.createElement("li")
+
+        li.innerHTML = `
+        ${produto} (${quantidade}x ) R$ ${valorfinal.toFixed(2)}
+        <button onclick="remover(this, ${valorfinal})">❌ </button> `
+
+            document.getElementById("lista").appendChild(li)
+
+            total += valorfinal
+            if(total < 0){
+                total = 0
+            }
+            document.getElementById("total").innerHTML = total.toFixed(2)
+
+            salvar()
+
+            
+
+        document.getElementById("produto").value = ""
+        document.getElementById("quantidade").value = ""
+        document.getElementById("preco").value = ""
+        res.innerHTML = ""
+    }
+        function remover(botao, valor){
+            botao.parentElement.remove()
+            total -= valor
+
+            if(total < 0){
+                total = 0
+            }
+            document.getElementById("total").innerHTML = total.toFixed(2)
+          salvar()
+          
+       
+        }
+   function salvar(){
+            localStorage.setItem("lista", document.getElementById("lista").innerHTML)
+            localStorage.setItem("total", total)
+
+
+    }
+    </script>
+</body>
+</html>
